@@ -1,5 +1,7 @@
 // The "ask about Vansh" bar. Questions go to a small Cloudflare Worker that asks Google's Gemini,
 // with only the facts on this page as its brief (the API key lives in the Worker, never here).
+// Each AI answer comes back with the Worker's signature and goes back with it as context:
+// the Worker drops any answer without a valid one, so the history cannot be forged.
 // If the Worker is down, slow or over its limit, the bar answers offline by matching the
 // question's words to a short list of topics. Everything it shows is built with textContent.
 (() => {
@@ -124,7 +126,7 @@
     wait.textContent = "Thinking…";
     log.appendChild(wait);
     log.scrollTop = log.scrollHeight;
-    let text = null, note = null;
+    let text = null, sig = null, note = null;
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
@@ -132,12 +134,12 @@
         body: JSON.stringify({ messages: history.slice(-5) }), signal: ctrl.signal });
       clearTimeout(timer);
       const data = await r.json().catch(() => ({}));
-      if (r.ok && typeof data.text === "string") text = data.text;
+      if (r.ok && typeof data.text === "string") { text = data.text; sig = data.sig; }
       else if (r.status === 429) note = data.text || "Today's question limit is reached.";
     } catch (e) { /* offline answer below */ }
     wait.remove();
     if (text) {
-      history.push({ role: "model", text });
+      history.push({ role: "model", text, sig });
       say("page", text, linksFor(text));
     } else {
       history.pop();
