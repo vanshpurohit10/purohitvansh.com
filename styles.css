@@ -130,7 +130,8 @@ h3 { font-family: var(--serif); font-size: 1.625rem; line-height: 1.25; letter-s
 .copy { text-align: left; }
 .copy[hidden] { display: none; }
 
-footer { margin-top: 104px; padding-bottom: 44px; font-size: 1rem; color: var(--muted); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; margin-top: 104px; padding-bottom: 44px; font-size: 1rem; color: var(--muted); }
+footer p { margin: 0; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 

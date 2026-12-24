@@ -29,6 +29,9 @@ const PATCHES = {
   Main: [
     PICTURE,
     [`alt="" width="1080" height="1920" decoding="async"`, `alt="" width="1080" height="1920" loading="lazy" decoding="async"`],
+    // the visit counter, said where the page speaks of the email it asks for
+    [`To be taken off the list, write to <a href="mailto:work.vanshpurohit@gmail.com" style="color: var(--ink)">work.vanshpurohit@gmail.com</a>.</p>`,
+     `To be taken off the list, write to <a href="mailto:work.vanshpurohit@gmail.com" style="color: var(--ink)">work.vanshpurohit@gmail.com</a>. This site counts visits by source, city and device, without cookies or names.</p>`],
     // ids that stay the same between the drawn page and the live one
     [`uid = 'sp' + Math.random().toString(36).slice(2, 7);`, `uid = 'sp';`],
     // the waitlist: the address is saved, and there is a word for when it could not be
@@ -230,6 +233,7 @@ writeFileSync(join(OUT, "index.html"), `<!doctype html>
 <body>
 <div id="app" class="pre">${drawn.replace(place, () => place + NOSCRIPT)}</div>
 <script src="sparky.js?v=${tag(js)}" defer></script>
+<script src="../visits.js?v=${tag(readFileSync(join(HERE, "..", "visits.js"), "utf8").replace(/\r\n/g, "\n")).slice(0, 8)}" defer></script>
 </body>
 </html>
 `);
