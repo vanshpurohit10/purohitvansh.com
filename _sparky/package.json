@@ -1,0 +1,14 @@
+{
+  "name": "sparky-page",
+  "private": true,
+  "type": "module",
+  "description": "Builds purohitvansh.com/sparky from the Claude Design canvas",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "preact": "^11.3.0",
+    "preact-render-to-string": "^6.8.4"
+  }
+}
