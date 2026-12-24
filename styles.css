@@ -99,6 +99,7 @@ h3 { font-family: var(--serif); font-size: 1.625rem; line-height: 1.25; letter-s
 .project { display: flex; align-items: center; gap: 18px; }
 .project h3 { flex: 1; }
 .project p, .about { margin: 0; color: var(--muted); }
+.project p a { padding: 10px 0; }   /* a bigger target for a finger */
 .about { max-width: 560px; margin-top: 16px; text-wrap: pretty; }
 .tile { flex: none; }
 .tile rect { fill: var(--tile); }
